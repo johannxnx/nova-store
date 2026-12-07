@@ -4,16 +4,9 @@
   <!-- ENCABEZADO -->
   <header class="header">
     <div class="container header-content">
-
       <div class="logo">
-  <img src="/nova-store-logo.png" alt="NOVA Store" class="logo-image">
-</div>
-      <nav class="navigation">
-        <a href="#inicio">Inicio</a>
-        <a href="#productos">Productos</a>
-        <a href="#nosotros">Nosotros</a>
-      </nav>
-
+        <img src="/nova-store-logo.png" alt="NOVA Store" class="logo-image">
+      </div>
     </div>
   </header>
 
@@ -37,7 +30,7 @@
           </p>
 
           <a href="#productos" class="hero-button">
-            Explorar productos 
+            Explorar productos
           </a>
         </div>
 
@@ -73,6 +66,53 @@
             (input)="searchProducts()">
         </div>
 
+        <!-- FILTROS -->
+        <div class="filters-container">
+
+          <div class="filter-group">
+            <label for="categoryFilter">Categoría</label>
+
+            <select
+              id="categoryFilter"
+              [(ngModel)]="selectedCategory"
+              (change)="applyFilters()">
+
+              <option value="all">Todas las categorías</option>
+
+              @for (category of categories; track category) {
+                <option [value]="category">
+                  {{ category }}
+                </option>
+              }
+
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="sortFilter">Ordenar por</label>
+
+            <select
+              id="sortFilter"
+              [(ngModel)]="sortOption"
+              (change)="applyFilters()">
+
+              <option value="default">Orden predeterminado</option>
+              <option value="price-high">Precio: mayor a menor</option>
+              <option value="price-low">Precio: menor a mayor</option>
+              <option value="name">Nombre: A - Z</option>
+
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class="reset-filters"
+            (click)="resetFilters()">
+            Limpiar filtros
+          </button>
+
+        </div>
+
         <!-- CARGANDO -->
         @if (loading) {
           <div class="loading-message">
@@ -92,7 +132,7 @@
 
           <div class="product-grid">
 
-            @for (product of filteredProducts; track product.id) {
+            @for (product of paginatedProducts; track product.id) {
 
               <article class="product-card">
 
@@ -137,8 +177,56 @@
           <!-- SIN RESULTADOS -->
           @if (filteredProducts.length === 0) {
             <div class="loading-message">
-              No encontramos productos con ese nombre.
+              No encontramos productos con esos criterios.
             </div>
+          }
+
+          <!-- PAGINACIÓN -->
+          @if (totalPages > 1) {
+
+            <div class="pagination">
+
+              <button
+                type="button"
+                class="pagination-button"
+                [disabled]="currentPage === 1"
+                (click)="previousPage()">
+                ← Anterior
+              </button>
+
+              <div class="pagination-numbers">
+
+                @for (page of pages; track page) {
+
+                  <button
+                    type="button"
+                    class="page-number"
+                    [class.active]="currentPage === page"
+                    [attr.aria-current]="currentPage === page ? 'page' : null"
+                    (click)="goToPage(page)">
+
+                    {{ page }}
+
+                  </button>
+
+                }
+
+              </div>
+
+              <button
+                type="button"
+                class="pagination-button"
+                [disabled]="currentPage === totalPages"
+                (click)="nextPage()">
+                Siguiente →
+              </button>
+
+            </div>
+
+            <p class="pagination-info">
+              Página {{ currentPage }} de {{ totalPages }}
+            </p>
+
           }
 
         }
@@ -155,8 +243,8 @@
     <div class="container footer-content">
 
       <div class="logo footer-logo">
-  <img src="/nova-store-logo.png" alt="NOVA Store" class="logo-image">
-</div>
+        <img src="/nova-store-logo.png" alt="NOVA Store" class="logo-image">
+      </div>
 
       <p>Descubre. Explora. Encuentra.</p>
 

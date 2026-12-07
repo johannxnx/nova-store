@@ -953,3 +953,187 @@ input:focus-visible {
   border-radius: 18px;
   margin-top: 10px;
 }
+
+
+/* ==============================
+   FILTROS DE PRODUCTOS
+============================== */
+
+.filters-container {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0 30px;
+  padding: 20px;
+  background: #FFFFFF;
+  border: 1px solid #E5EAED;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(23, 75, 91, 0.05);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 190px;
+}
+
+.filter-group label {
+  color: #174B5B;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.filter-group select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 38px 0 13px;
+  border: 1px solid #D9E1E5;
+  border-radius: 9px;
+  background-color: #F4F6F8;
+  color: #263238;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-group select:hover {
+  border-color: #329D9C;
+}
+
+.filter-group select:focus {
+  border-color: #329D9C;
+  box-shadow: 0 0 0 3px rgba(50, 157, 156, 0.15);
+}
+
+.reset-filters {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid #174B5B;
+  border-radius: 9px;
+  background: #174B5B;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.reset-filters:hover {
+  background: #329D9C;
+  border-color: #329D9C;
+  transform: translateY(-1px);
+}
+
+.reset-filters:active {
+  transform: translateY(0);
+}
+
+/* ==============================
+   RESPONSIVE DE LOS FILTROS
+============================== */
+
+@media (max-width: 600px) {
+  .filters-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px;
+    margin: 20px 0 24px;
+  }
+
+  .filter-group {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .reset-filters {
+    width: 100%;
+  }
+}
+
+
+/* ==============================
+   PAGINACIÓN
+============================== */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 45px;
+}
+
+.pagination-button,
+.page-number {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid #D9E1E5;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #174B5B;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination-button:hover:not(:disabled),
+.page-number:hover {
+  background: #E8F3F3;
+  border-color: #329D9C;
+}
+
+.page-number.active {
+  background: #174B5B;
+  border-color: #174B5B;
+  color: #FFFFFF;
+}
+
+.pagination-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination-numbers {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pagination-info {
+  margin-top: 14px;
+  color: #64747B;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .pagination {
+    gap: 7px;
+  }
+
+  .pagination-button {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .pagination-numbers {
+    gap: 4px;
+  }
+
+  .page-number {
+    min-width: 34px;
+    height: 38px;
+    padding: 0 7px;
+  }
+}
