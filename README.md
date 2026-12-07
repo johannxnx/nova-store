@@ -1,59 +1,26 @@
-# NovaStore
+# NOVA Store
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.32.
+NOVA Store es una tienda virtual desarrollada con Angular, diseñada para ofrecer una experiencia de navegación moderna, intuitiva y responsive.
 
-## Development server
+## ¿Qué hace?
 
-To start a local development server, run:
+- Muestra un catálogo de productos obtenido mediante una API.
+- Permite buscar productos por nombre.
+- Permite visualizar los detalles de cada producto.
+- Se adapta a dispositivos móviles y computadoras.
 
-```bash
-ng serve
-```
+## Componentes y tecnologías
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Angular:** estructura y lógica de la aplicación.
+- **TypeScript:** funcionalidades e interacción.
+- **HTML5:** estructura de la interfaz.
+- **CSS3:** diseño visual y responsive.
+- **DummyJSON API:** obtención de productos.
 
-## Code scaffolding
+## Identidad visual
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Diseño basado en la paleta de colores establecida para NOVA Store, incorporando su logotipo y una interfaz consistente.
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+© 2026 NOVA Store.
